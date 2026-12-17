@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/amiri/400.css";
+
+@layer base {
+  :root {
+    --sanad-green: #245C2E;
+    --sanad-forest: #1B3A22;
+    --sanad-mint: #E8F5EA;
+    --sanad-chat-bg: #F3F8F3;
+    --sanad-bubble-sent: #DCF2D8;
+    --sanad-border: #CFE3D2;
+    --sanad-border-dashed: #7A9A80;
+    --sanad-text: #17281B;
+    --sanad-text-secondary: #4A5A4E;
+    --sanad-text-muted: #5A665D;
+    --sanad-gold: #C99A3C;
+    --sanad-gold-dark: #85601A;
+    --sanad-danger: #A52A20;
+    --sanad-danger-bg: #FDECEA;
+    --sanad-warning: #A8480F;
+    --sanad-backdrop: #F5F4EF;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--sanad-backdrop);
+    color: var(--sanad-text);
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-arabic {
+  font-family: "Amiri", serif;
+}
+
+/* Custom subtle scrollbar for mobile shell */
+.sanad-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sanad-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sanad-scroll::-webkit-scrollbar-thumb {
+  background: #CFE3D2;
+  border-radius: 999px;
+}
