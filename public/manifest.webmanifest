@@ -1,0 +1,17 @@
+{
+  "name": "SANAD — Sistem Analisis Narasi dan Adab Digital",
+  "short_name": "SANAD",
+  "description": "Telusuri sanadnya, jaga adabnya. Ekosistem verifikasi informasi dan adab digital.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#245C2E",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

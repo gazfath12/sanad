@@ -40,6 +40,21 @@ export const RemAdabModal: React.FC = () => {
     }
   };
 
+  const handleContinueShare = async () => {
+    const shareText = `${activeClaim.qaulanSadidaSuggestion}\n\n[Diperiksa via SANAD: ${activeClaim.statusLabel}]`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'SANAD Tabayyun', text: shareText });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+      }
+    } catch {
+      // User cancelled share sheet
+    } finally {
+      closeRemAdab();
+    }
+  };
+
   return (
     <div
       role="dialog"
@@ -103,7 +118,7 @@ export const RemAdabModal: React.FC = () => {
         <button
           type="button"
           disabled={secondsLeft > 0}
-          onClick={closeRemAdab}
+          onClick={handleContinueShare}
           className={`min-h-11 border-0 bg-transparent text-[12px] underline cursor-pointer ${
             secondsLeft > 0 ? 'text-[#9aa59d] cursor-not-allowed' : 'text-[#5A665D]'
           }`}

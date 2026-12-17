@@ -8,7 +8,7 @@ import type {
   UserProfile,
 } from '../types/sanad';
 import { DEFAULT_CLAIM_BANSOS, DEFAULT_CLAIM_KRIPTO } from '../data/mockSanadData';
-import { analyzeClaim } from '../engine/analyzer';
+import { analyzeClaimAsync } from '../engine/analyzer';
 
 const STORAGE_KEY = 'sanad_app_state_v1';
 
@@ -55,7 +55,7 @@ interface SanadContextValue {
   goBack: () => void;
   activeClaim: ClaimAnalysis;
   setActiveClaim: (claim: ClaimAnalysis) => void;
-  runAnalysis: (input: string, mode: InputMode) => ClaimAnalysis;
+  runAnalysis: (input: string, mode: InputMode) => Promise<ClaimAnalysis>;
   remAdabOpen: boolean;
   openRemAdab: () => void;
   closeRemAdab: () => void;
@@ -126,8 +126,8 @@ export const SanadProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setHistory((prev) => (prev.length > 1 ? prev.slice(0, -1) : ['beranda']));
   };
 
-  const runAnalysis = (input: string, mode: InputMode): ClaimAnalysis => {
-    const result = analyzeClaim(input, mode);
+  const runAnalysis = async (input: string, mode: InputMode): Promise<ClaimAnalysis> => {
+    const result = await analyzeClaimAsync(input, mode);
     setActiveClaim(result);
     setProfile((prev) => ({
       ...prev,
@@ -174,7 +174,7 @@ export const SanadProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  const sendChatMessage = (text: string) => {
+  const sendChatMessage = async (text: string) => {
     const trimmed = text.trim();
     if (!trimmed) return;
     const userMsg: ChatMessage = {
@@ -183,13 +183,14 @@ export const SanadProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       forwarded: true,
       text: trimmed,
     };
-    const analysis = runAnalysis(trimmed, 'teks');
+    setChatMessages((prev) => [...prev, userMsg]);
+    const analysis = await runAnalysis(trimmed, 'teks');
     const botMsg: ChatMessage = {
       id: `b-${Date.now() + 1}`,
       sender: 'bot',
       analysis,
     };
-    setChatMessages((prev) => [...prev, userMsg, botMsg]);
+    setChatMessages((prev) => [...prev, botMsg]);
   };
 
   return (

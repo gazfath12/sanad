@@ -19,6 +19,7 @@ export const PeriksaScreen: React.FC = () => {
   const [input, setInput] = useState('');
   const [fileName, setFileName] = useState<string | null>(null);
   const [ocrProgress, setOcrProgress] = useState<number | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -49,14 +50,19 @@ export const PeriksaScreen: React.FC = () => {
     }
   };
 
-  const handleAnalyze = () => {
+  const handleAnalyze = async () => {
     if (!input.trim()) {
       setErrorMsg('Silakan tempel pesan, tautan, atau unggah berkas terlebih dahulu.');
       return;
     }
     setErrorMsg(null);
-    runAnalysis(input, mode);
-    navigate('pohon-sanad');
+    setAnalyzing(true);
+    try {
+      await runAnalysis(input, mode);
+      navigate('pohon-sanad');
+    } finally {
+      setAnalyzing(false);
+    }
   };
 
   return (
@@ -119,10 +125,11 @@ export const PeriksaScreen: React.FC = () => {
           </button>
           <button
             type="button"
+            disabled={analyzing}
             onClick={handleAnalyze}
-            className="min-h-11 rounded-full border-[1.5px] border-[#245C2E] bg-[#245C2E] text-white font-semibold text-[14px] px-3.5 cursor-pointer hover:bg-[#1e4d26] transition"
+            className="min-h-11 rounded-full border-[1.5px] border-[#245C2E] bg-[#245C2E] text-white font-semibold text-[14px] px-3.5 cursor-pointer hover:bg-[#1e4d26] disabled:opacity-60 transition"
           >
-            Lacak sanad
+            {analyzing ? 'Melacak sanad...' : 'Lacak sanad'}
           </button>
         </div>
 

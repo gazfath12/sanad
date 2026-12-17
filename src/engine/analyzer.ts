@@ -166,3 +166,25 @@ export function analyzeClaim(rawInput: string, mode: InputMode = 'teks'): ClaimA
     createdAt: new Date().toISOString(),
   };
 }
+
+export async function analyzeClaimAsync(
+  rawInput: string,
+  mode: InputMode = 'teks'
+): Promise<ClaimAnalysis> {
+  try {
+    const res = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: rawInput, mode }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.status && Array.isArray(data.chain)) {
+        return data as ClaimAnalysis;
+      }
+    }
+  } catch {
+    // Fallback gracefully to local heuristic engine when offline or unconfigured
+  }
+  return analyzeClaim(rawInput, mode);
+}
